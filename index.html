@@ -4,9 +4,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Siva Sanmugam J | Mechanical Engineering</title>
+  <title>Siva Sanmugam J | Mechanical Engineer</title>
+
+  <meta name="description"
+        content="Siva Sanmugam J - Mechanical Engineering Student Portfolio">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
   <style>
+
+    /* =========================
+       RESET
+    ========================= */
+
     * {
       margin: 0;
       padding: 0;
@@ -14,362 +26,846 @@
       scroll-behavior: smooth;
     }
 
-    body {
-      font-family: Arial, sans-serif;
-      background: #0b0f19;
-      color: white;
-      line-height: 1.6;
+    :root {
+      --bg: #050810;
+      --card: #0b1120;
+      --card2: #101827;
+      --text: #f5f7fb;
+      --muted: #9ba8ba;
+      --blue: #00a8ff;
+      --cyan: #00e5ff;
+      --border: rgba(255,255,255,0.08);
     }
 
-    /* NAVBAR */
+    body {
+      font-family: "Inter", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* =========================
+       BACKGROUND
+    ========================= */
+
+    body::before {
+      content: "";
+      position: fixed;
+      width: 500px;
+      height: 500px;
+      background: var(--blue);
+      filter: blur(180px);
+      opacity: 0.10;
+      top: -150px;
+      left: -150px;
+      pointer-events: none;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      width: 450px;
+      height: 450px;
+      background: var(--cyan);
+      filter: blur(200px);
+      opacity: 0.07;
+      bottom: -150px;
+      right: -150px;
+      pointer-events: none;
+    }
+
+    /* =========================
+       NAVBAR
+    ========================= */
+
     nav {
       position: fixed;
       top: 0;
+      left: 0;
       width: 100%;
-      padding: 18px 8%;
+      z-index: 999;
+
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: rgba(11, 15, 25, 0.95);
-      z-index: 1000;
-      border-bottom: 1px solid #222b3d;
+
+      padding: 18px 8%;
+
+      background: rgba(5,8,16,0.75);
+      backdrop-filter: blur(18px);
+
+      border-bottom: 1px solid var(--border);
     }
 
     .logo {
-      font-size: 24px;
-      font-weight: bold;
-      color: #00aaff;
+      font-family: "Space Grotesk";
+      font-size: 25px;
+      font-weight: 700;
+      color: white;
+    }
+
+    .logo span {
+      color: var(--blue);
     }
 
     nav ul {
       display: flex;
+      gap: 28px;
       list-style: none;
-      gap: 30px;
     }
 
-    nav a {
-      color: white;
-      text-decoration: none;
-      font-weight: bold;
-      transition: 0.3s;
+    nav ul li a {
+      color: #c5cfdd;
+      font-size: 14px;
+      font-weight: 600;
+      transition: .3s;
     }
 
-    nav a:hover {
-      color: #00aaff;
+    nav ul li a:hover {
+      color: var(--cyan);
     }
 
-    /* HERO */
+    /* =========================
+       HERO
+    ========================= */
+
     .hero {
       min-height: 100vh;
       display: flex;
       align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 100px 20px 50px;
-      background:
-        radial-gradient(circle at center, #16243d 0%, #0b0f19 60%);
+      padding: 130px 8% 80px;
+      position: relative;
+    }
+
+    .hero-container {
+      max-width: 1150px;
+      width: 100%;
+      margin: auto;
+
+      display: grid;
+      grid-template-columns: 1.3fr .7fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 8px 15px;
+      border: 1px solid rgba(0,168,255,.3);
+      border-radius: 50px;
+      color: var(--cyan);
+      background: rgba(0,168,255,.07);
+      font-size: 13px;
+      margin-bottom: 22px;
     }
 
     .hero h1 {
-      font-size: 60px;
-      margin-bottom: 15px;
+      font-family: "Space Grotesk";
+      font-size: clamp(45px, 7vw, 82px);
+      line-height: 1.02;
+      letter-spacing: -3px;
     }
 
     .hero h1 span {
-      color: #00aaff;
+      color: var(--blue);
     }
 
     .hero h2 {
-      font-size: 25px;
-      color: #c7d2e3;
-      margin-bottom: 20px;
+      margin-top: 20px;
+      color: #d8e0eb;
+      font-size: 23px;
+      font-weight: 500;
     }
 
     .hero p {
       max-width: 650px;
-      margin: auto;
-      color: #9ba8ba;
-      font-size: 18px;
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.8;
     }
 
     .buttons {
-      margin-top: 30px;
+      margin-top: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
     }
 
     .btn {
-      display: inline-block;
-      padding: 13px 25px;
-      margin: 8px;
-      border-radius: 6px;
-      text-decoration: none;
-      font-weight: bold;
-      transition: 0.3s;
+      padding: 13px 22px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      transition: .3s;
     }
 
-    .primary {
-      background: #00aaff;
+    .btn-primary {
+      background: var(--blue);
+      color: white;
+      box-shadow: 0 0 25px rgba(0,168,255,.2);
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.03);
       color: white;
     }
 
-    .secondary {
-      border: 1px solid #00aaff;
-      color: #00aaff;
-    }
-
     .btn:hover {
-      transform: translateY(-3px);
+      transform: translateY(-4px);
     }
 
-    /* SECTIONS */
-    section {
-      padding: 90px 8%;
-    }
+    /* =========================
+       ENGINEERING ORBIT
+    ========================= */
 
-    .section-title {
-      text-align: center;
-      font-size: 38px;
-      margin-bottom: 50px;
-    }
-
-    .section-title span {
-      color: #00aaff;
-    }
-
-    /* ABOUT */
-    .about {
-      max-width: 900px;
+    .engineering-art {
+      width: 320px;
+      height: 320px;
       margin: auto;
-      text-align: center;
-      color: #b7c1d1;
-      font-size: 18px;
+      border: 1px solid rgba(0,168,255,.25);
+      border-radius: 50%;
+      position: relative;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      box-shadow:
+        0 0 50px rgba(0,168,255,.08),
+        inset 0 0 50px rgba(0,168,255,.04);
+
+      animation: float 5s ease-in-out infinite;
     }
 
-    /* SKILLS */
-    .skills {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 20px;
+    .engineering-art::before,
+    .engineering-art::after {
+      content: "";
+      position: absolute;
+      border: 1px dashed rgba(0,229,255,.25);
+      border-radius: 50%;
     }
 
-    .skill {
-      background: #111827;
-      padding: 25px;
-      text-align: center;
-      border: 1px solid #263246;
-      border-radius: 10px;
-      transition: 0.3s;
+    .engineering-art::before {
+      width: 230px;
+      height: 230px;
     }
 
-    .skill:hover {
-      transform: translateY(-7px);
-      border-color: #00aaff;
+    .engineering-art::after {
+      width: 150px;
+      height: 150px;
     }
 
-    .skill h3 {
-      color: #00aaff;
-      margin-bottom: 10px;
+    .gear {
+      font-size: 100px;
+      filter: drop-shadow(0 0 15px rgba(0,168,255,.5));
+      animation: rotate 12s linear infinite;
     }
 
-    /* PROJECTS */
-    .projects {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 25px;
+    .orbit-dot {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 20px var(--cyan);
+      top: 20px;
+      left: 50%;
     }
 
-    .project {
-      background: #111827;
-      padding: 30px;
-      border-radius: 10px;
-      border: 1px solid #263246;
-      transition: 0.3s;
+    @keyframes rotate {
+      to { transform: rotate(360deg); }
     }
 
-    .project:hover {
-      transform: translateY(-7px);
-      border-color: #00aaff;
+    @keyframes float {
+      50% { transform: translateY(-15px); }
     }
 
-    .project h3 {
-      color: #00aaff;
+    /* =========================
+       GENERAL
+    ========================= */
+
+    section {
+      padding: 100px 8%;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .section-label {
+      color: var(--blue);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: 12px;
+      font-weight: 800;
       margin-bottom: 12px;
     }
 
-    .project p {
-      color: #aeb9c9;
+    .section-title {
+      font-family: "Space Grotesk";
+      font-size: 43px;
+      margin-bottom: 45px;
     }
 
-    /* EDUCATION */
-    .education {
-      max-width: 800px;
-      margin: auto;
+    .section-title span {
+      color: var(--blue);
     }
 
-    .edu-card {
-      background: #111827;
+    /* =========================
+       ABOUT
+    ========================= */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+    }
+
+    .about-card {
+      background: linear-gradient(145deg,#0d1525,#080d18);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 30px;
+    }
+
+    .about-card p {
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .facts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+
+    .fact {
+      padding: 20px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .fact strong {
+      display: block;
+      color: var(--blue);
+      margin-bottom: 5px;
+    }
+
+    .fact span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* =========================
+       SKILLS
+    ========================= */
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 18px;
+    }
+
+    .skill-card {
+      padding: 28px;
+      border-radius: 15px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      transition: .3s;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(0,168,255,.4);
+      box-shadow: 0 15px 40px rgba(0,0,0,.25);
+    }
+
+    .skill-icon {
+      font-size: 30px;
+      margin-bottom: 18px;
+    }
+
+    .skill-card h3 {
+      margin-bottom: 8px;
+    }
+
+    .skill-card p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    /* =========================
+       PROJECTS
+    ========================= */
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 20px;
+    }
+
+    .project-card {
+      overflow: hidden;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      transition: .3s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(0,168,255,.45);
+    }
+
+    .project-top {
+      height: 150px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 60px;
+      background:
+        radial-gradient(circle, rgba(0,168,255,.18), transparent 60%),
+        #0a101c;
+    }
+
+    .project-content {
       padding: 25px;
-      margin-bottom: 20px;
-      border-left: 4px solid #00aaff;
-      border-radius: 5px;
     }
 
-    .edu-card h3 {
-      color: #00aaff;
+    .project-content h3 {
+      margin-bottom: 10px;
     }
 
-    /* CONTACT */
-    .contact {
+    .project-content p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .project-tag {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 5px 10px;
+      border-radius: 20px;
+      background: rgba(0,168,255,.08);
+      color: var(--cyan);
+      font-size: 11px;
+    }
+
+    /* =========================
+       JOURNEY
+    ========================= */
+
+    .timeline {
+      border-left: 2px solid rgba(0,168,255,.3);
+      padding-left: 30px;
+      max-width: 800px;
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 35px;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      background: var(--blue);
+      border-radius: 50%;
+      left: -37px;
+      top: 5px;
+      box-shadow: 0 0 15px var(--blue);
+    }
+
+    .timeline-item span {
+      color: var(--cyan);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .timeline-item h3 {
+      margin: 8px 0;
+    }
+
+    .timeline-item p {
+      color: var(--muted);
+    }
+
+    /* =========================
+       CONTACT
+    ========================= */
+
+    .contact-box {
       text-align: center;
+      padding: 60px 30px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background:
+        radial-gradient(circle at center,rgba(0,168,255,.1),transparent 60%),
+        var(--card);
     }
 
-    .contact p {
-      margin: 10px;
-      color: #b7c1d1;
+    .contact-box h2 {
+      font-family: "Space Grotesk";
+      font-size: 40px;
+      margin-bottom: 15px;
     }
 
-    .contact a {
-      color: #00aaff;
-      text-decoration: none;
+    .contact-box p {
+      color: var(--muted);
+      margin-bottom: 25px;
     }
 
-    /* FOOTER */
+    .socials {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .social {
+      padding: 11px 18px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: #dce4ef;
+      font-size: 13px;
+      transition: .3s;
+    }
+
+    .social:hover {
+      border-color: var(--blue);
+      color: var(--cyan);
+    }
+
+    /* =========================
+       FOOTER
+    ========================= */
+
     footer {
       text-align: center;
-      padding: 25px;
-      background: #070a11;
-      color: #78869a;
+      padding: 30px;
+      border-top: 1px solid var(--border);
+      color: #6f7c90;
+      font-size: 13px;
     }
 
-    /* MOBILE */
-    @media (max-width: 700px) {
+    /* =========================
+       MOBILE
+    ========================= */
+
+    @media(max-width:850px) {
 
       nav {
-        padding: 15px 5%;
+        padding: 16px 5%;
       }
 
       nav ul {
-        gap: 12px;
+        gap: 13px;
       }
 
-      nav a {
-        font-size: 13px;
+      nav ul li a {
+        font-size: 11px;
       }
 
-      .hero h1 {
-        font-size: 40px;
+      .hero-container {
+        grid-template-columns: 1fr;
+        text-align: center;
       }
 
-      .hero h2 {
-        font-size: 20px;
+      .hero p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .buttons {
+        justify-content: center;
+      }
+
+      .engineering-art {
+        width: 250px;
+        height: 250px;
+      }
+
+      .skills-grid,
+      .projects-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media(max-width:550px) {
+
+      nav ul {
+        display: none;
+      }
+
+      .hero {
+        padding-left: 5%;
+        padding-right: 5%;
       }
 
       section {
-        padding: 70px 5%;
+        padding: 75px 5%;
+      }
+
+      .section-title {
+        font-size: 34px;
+      }
+
+      .skills-grid,
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .facts {
+        grid-template-columns: 1fr;
       }
     }
+
   </style>
 </head>
 
+
 <body>
 
-  <!-- NAVIGATION -->
+  <!-- =========================
+       NAVBAR
+  ========================== -->
+
   <nav>
-    <div class="logo">SIVA</div>
+
+    <div class="logo">
+      SIVA<span>.</span>
+    </div>
 
     <ul>
       <li><a href="#home">Home</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#projects">Projects</a></li>
+      <li><a href="#journey">Journey</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
+
   </nav>
 
 
-  <!-- HERO -->
+  <!-- =========================
+       HERO
+  ========================== -->
+
   <section class="hero" id="home">
 
-    <div>
-      <h1>Hi, I'm <span>Siva Sanmugam J</span></h1>
+    <div class="hero-container">
 
-      <h2>Mechanical Engineering Student</h2>
+      <div>
 
-      <p>
-        Passionate about mechanical design, manufacturing,
-        automation and innovative engineering solutions.
-      </p>
+        <div class="tag">
+          ⚙️ MECHANICAL ENGINEERING • INNOVATION • DESIGN
+        </div>
 
-      <div class="buttons">
-        <a href="#projects" class="btn primary">View Projects</a>
-        <a href="#contact" class="btn secondary">Contact Me</a>
+        <h1>
+          Siva<br>
+          <span>Sanmugam.</span>
+        </h1>
+
+        <h2>
+          Mechanical Engineering Student
+        </h2>
+
+        <p>
+          Passionate about mechanical design, CAD,
+          manufacturing, robotics and automation.
+          Building ideas into practical engineering solutions.
+        </p>
+
+        <div class="buttons">
+
+          <a href="#projects" class="btn btn-primary">
+            Explore My Work →
+          </a>
+
+          <a href="#contact" class="btn btn-secondary">
+            Let's Connect
+          </a>
+
+        </div>
+
       </div>
+
+
+      <div class="engineering-art">
+
+        <div class="gear">
+          ⚙️
+        </div>
+
+        <div class="orbit-dot"></div>
+
+      </div>
+
     </div>
 
   </section>
 
 
-  <!-- ABOUT -->
+  <!-- =========================
+       ABOUT
+  ========================== -->
+
   <section id="about">
 
-    <h2 class="section-title">About <span>Me</span></h2>
+    <div class="container">
 
-    <div class="about">
+      <div class="section-label">
+        01 / ABOUT
+      </div>
 
-      <p>
-        I am a Mechanical Engineering student at
-        St. Joseph's Institute of Technology.
-        I am interested in mechanical design, CAD,
-        manufacturing, robotics and automation.
-      </p>
+      <h2 class="section-title">
+        Engineering <span>Mindset.</span>
+      </h2>
 
-      <br>
 
-      <p>
-        My goal is to develop practical engineering solutions
-        and continuously improve my technical skills through
-        projects and real-world experiences.
-      </p>
+      <div class="about-grid">
+
+        <div class="about-card">
+
+          <p>
+            I am a Mechanical Engineering student with a strong
+            interest in design, manufacturing, automation and
+            emerging engineering technologies.
+          </p>
+
+          <br>
+
+          <p>
+            I enjoy learning through practical projects and
+            exploring how engineering concepts can be converted
+            into useful real-world solutions.
+          </p>
+
+        </div>
+
+
+        <div class="facts">
+
+          <div class="fact">
+            <strong>Education</strong>
+            <span>B.E. Mechanical Engineering</span>
+          </div>
+
+          <div class="fact">
+            <strong>Current Level</strong>
+            <span>2nd Year</span>
+          </div>
+
+          <div class="fact">
+            <strong>Focus</strong>
+            <span>Design & Automation</span>
+          </div>
+
+          <div class="fact">
+            <strong>Interests</strong>
+            <span>CAD • Robotics • Manufacturing</span>
+          </div>
+
+        </div>
+
+      </div>
 
     </div>
 
   </section>
 
 
-  <!-- SKILLS -->
+  <!-- =========================
+       SKILLS
+  ========================== -->
+
   <section id="skills">
 
-    <h2 class="section-title">My <span>Skills</span></h2>
+    <div class="container">
 
-    <div class="skills">
-
-      <div class="skill">
-        <h3>CAD Design</h3>
-        <p>3D modelling and mechanical design.</p>
+      <div class="section-label">
+        02 / SKILLS
       </div>
 
-      <div class="skill">
-        <h3>AutoCAD</h3>
-        <p>2D engineering drawings and drafting.</p>
-      </div>
+      <h2 class="section-title">
+        Technical <span>Toolkit.</span>
+      </h2>
 
-      <div class="skill">
-        <h3>SolidWorks</h3>
-        <p>3D modelling and product design.</p>
-      </div>
 
-      <div class="skill">
-        <h3>Python</h3>
-        <p>Programming and automation basics.</p>
-      </div>
+      <div class="skills-grid">
 
-      <div class="skill">
-        <h3>Manufacturing</h3>
-        <p>Knowledge of manufacturing processes.</p>
-      </div>
+        <div class="skill-card">
+          <div class="skill-icon">📐</div>
+          <h3>CAD Design</h3>
+          <p>
+            Mechanical components, 3D modelling
+            and engineering design concepts.
+          </p>
+        </div>
 
-      <div class="skill">
-        <h3>Robotics</h3>
-        <p>Interest in robotics and automation.</p>
+        <div class="skill-card">
+          <div class="skill-icon">🖥️</div>
+          <h3>AutoCAD</h3>
+          <p>
+            2D drafting, technical drawings
+            and engineering documentation.
+          </p>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-icon">⚙️</div>
+          <h3>SolidWorks</h3>
+          <p>
+            3D modelling, assemblies and
+            mechanical product design.
+          </p>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-icon">🤖</div>
+          <h3>Robotics</h3>
+          <p>
+            Interest in robotics, automation
+            and intelligent machines.
+          </p>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-icon">🏭</div>
+          <h3>Manufacturing</h3>
+          <p>
+            Understanding of manufacturing
+            processes and industrial systems.
+          </p>
+        </div>
+
+        <div class="skill-card">
+          <div class="skill-icon">💻</div>
+          <h3>Programming</h3>
+          <p>
+            Python fundamentals and programming
+            for engineering applications.
+          </p>
+        </div>
+
       </div>
 
     </div>
@@ -377,42 +873,99 @@
   </section>
 
 
-  <!-- PROJECTS -->
+  <!-- =========================
+       PROJECTS
+  ========================== -->
+
   <section id="projects">
 
-    <h2 class="section-title">My <span>Projects</span></h2>
+    <div class="container">
 
-    <div class="projects">
-
-      <div class="project">
-        <h3>Smart Automation System</h3>
-
-        <p>
-          A concept project focused on automating
-          repetitive industrial tasks using sensors
-          and control systems.
-        </p>
+      <div class="section-label">
+        03 / PROJECTS
       </div>
 
-
-      <div class="project">
-        <h3>Mechanical CAD Model</h3>
-
-        <p>
-          Designed a mechanical component using
-          3D CAD modelling techniques.
-        </p>
-      </div>
+      <h2 class="section-title">
+        Selected <span>Work.</span>
+      </h2>
 
 
-      <div class="project">
-        <h3>Energy Efficient Machine</h3>
+      <div class="projects-grid">
 
-        <p>
-          Conceptual design of a machine focused
-          on reducing energy consumption and improving
-          efficiency.
-        </p>
+        <div class="project-card">
+
+          <div class="project-top">
+            🤖
+          </div>
+
+          <div class="project-content">
+
+            <h3>Smart Automation System</h3>
+
+            <p>
+              Concept design for automating repetitive
+              industrial operations using sensors
+              and control systems.
+            </p>
+
+            <span class="project-tag">
+              AUTOMATION
+            </span>
+
+          </div>
+
+        </div>
+
+
+        <div class="project-card">
+
+          <div class="project-top">
+            ⚙️
+          </div>
+
+          <div class="project-content">
+
+            <h3>Mechanical CAD Model</h3>
+
+            <p>
+              Mechanical component modelling project
+              focused on precision, design and
+              engineering drawings.
+            </p>
+
+            <span class="project-tag">
+              CAD DESIGN
+            </span>
+
+          </div>
+
+        </div>
+
+
+        <div class="project-card">
+
+          <div class="project-top">
+            🔋
+          </div>
+
+          <div class="project-content">
+
+            <h3>Energy Efficient Machine</h3>
+
+            <p>
+              Engineering concept focused on reducing
+              energy consumption while improving
+              machine efficiency.
+            </p>
+
+            <span class="project-tag">
+              ENERGY
+            </span>
+
+          </div>
+
+        </div>
+
       </div>
 
     </div>
@@ -420,24 +973,65 @@
   </section>
 
 
-  <!-- EDUCATION -->
-  <section>
+  <!-- =========================
+       JOURNEY
+  ========================== -->
 
-    <h2 class="section-title">My <span>Education</span></h2>
+  <section id="journey">
 
-    <div class="education">
+    <div class="container">
 
-      <div class="edu-card">
+      <div class="section-label">
+        04 / JOURNEY
+      </div>
 
-        <h3>B.E. Mechanical Engineering</h3>
+      <h2 class="section-title">
+        My <span>Journey.</span>
+      </h2>
 
-        <p>
-          St. Joseph's Institute of Technology
-        </p>
 
-        <p>
-          Currently pursuing 2nd Year
-        </p>
+      <div class="timeline">
+
+        <div class="timeline-item">
+
+          <span>2024</span>
+
+          <h3>Higher Secondary Education</h3>
+
+          <p>
+            Completed higher secondary education
+            and developed an interest in engineering.
+          </p>
+
+        </div>
+
+
+        <div class="timeline-item">
+
+          <span>2025 — PRESENT</span>
+
+          <h3>B.E. Mechanical Engineering</h3>
+
+          <p>
+            Studying Mechanical Engineering and
+            developing technical and practical skills.
+          </p>
+
+        </div>
+
+
+        <div class="timeline-item">
+
+          <span>2026</span>
+
+          <h3>Exploring Engineering Projects</h3>
+
+          <p>
+            Working on ideas involving CAD,
+            automation, robotics and manufacturing.
+          </p>
+
+        </div>
 
       </div>
 
@@ -446,47 +1040,76 @@
   </section>
 
 
-  <!-- CONTACT -->
+  <!-- =========================
+       CONTACT
+  ========================== -->
+
   <section id="contact">
 
-    <h2 class="section-title">Contact <span>Me</span></h2>
+    <div class="container">
 
-    <div class="contact">
+      <div class="contact-box">
 
-      <p>
-        📧 Email:
-        <a href="mailto:sanmugamsiva678@gmail.com">
-          sanmugamsiva678@gmail.com
-        </a>
-      </p>
+        <div class="section-label">
+          05 / CONTACT
+        </div>
 
-      <p>
-        📱 Phone:
-        <a href="tel:9894588722">
-          +91 98945 88722
-        </a>
-      </p>
+        <h2>
+          Let's build something <span>great.</span>
+        </h2>
 
-      <p>
-        💻 GitHub:
-        <a href="https://github.com/Sivasanmugam-coder" target="_blank">
-          Sivasanmugam-coder
-        </a>
-      </p>
+        <p>
+          Have a project, idea or collaboration in mind?
+          Let's connect.
+        </p>
+
+
+        <div class="buttons" style="justify-content:center;">
+
+          <a
+            href="mailto:sanmugamsiva678@gmail.com"
+            class="btn btn-primary">
+            ✉ Email Me
+          </a>
+
+        </div>
+
+
+        <div class="socials">
+
+          <a
+            class="social"
+            href="https://github.com/Sivasanmugam-coder"
+            target="_blank">
+            GitHub
+          </a>
+
+          <a
+            class="social"
+            href="https://www.linkedin.com/"
+            target="_blank">
+            LinkedIn
+          </a>
+
+        </div>
+
+      </div>
 
     </div>
 
   </section>
 
 
-  <!-- FOOTER -->
+  <!-- =========================
+       FOOTER
+  ========================== -->
+
   <footer>
 
-    <p>
-      © 2026 Siva Sanmugam J | Mechanical Engineering
-    </p>
+    © 2026 Siva Sanmugam J • Mechanical Engineering Portfolio
 
   </footer>
+
 
 </body>
 </html>
